@@ -5,7 +5,6 @@ import android.widget.ImageView
 import android.widget.TextView
 import androidx.annotation.ColorRes
 import androidx.core.content.ContextCompat
-import androidx.core.view.ViewCompat
 import androidx.databinding.BindingAdapter
 import com.google.android.material.shape.CornerFamily
 import com.google.android.material.shape.MaterialShapeDrawable
@@ -64,7 +63,7 @@ fun setRoundedCorner(view: View, roundedCorner: Boolean, topLeft: Float?,
 
         shapeDrawable.setStroke(2F, ContextCompat.getColor(view.context, strColor))
 
-        ViewCompat.setBackground(view, shapeDrawable)
+        view.background = shapeDrawable
     }
 }
 

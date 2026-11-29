@@ -4,6 +4,9 @@ import android.content.Intent
 import android.os.Bundle
 import android.view.View
 import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.repeatOnLifecycle
+import kotlinx.coroutines.launch
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.slakra.common.BaseActivity
 import com.slakra.common.ProgressState
@@ -39,30 +42,32 @@ class MainActivity : BaseActivity<ActivityMainBinding>(R.layout.activity_main) {
     }
 
     private fun observeLiveEvents() {
-        viewModel.state.observe(this, {
+        viewModel.state.observe(this) {
             mainBinding.state = it
-        })
-        viewModel.errorMsg.observe(this, {
+        }
+        viewModel.errorMsg.observe(this) {
             mainBinding.errorMsg = it
-        })
-        lifecycleScope.launchWhenStarted {
-            viewModel.currentWeatherFlow.collect {  result->
-                when(result) {
-                    is ResultState.Success<CurrentWeatherEntity> -> {
-                        mainBinding.currentWeather = result.data
-                        mainBinding.contentError.btnCache.visibility = View.VISIBLE
-                    }
-                    else -> {
-                        mainBinding.state = ProgressState.ERROR
+        }
+        lifecycleScope.launch {
+            repeatOnLifecycle(Lifecycle.State.STARTED) {
+                launch {
+                    viewModel.currentWeatherFlow.collect { result ->
+                        when (result) {
+                            is ResultState.Success<CurrentWeatherEntity> -> {
+                                mainBinding.currentWeather = result.data
+                                mainBinding.contentError.btnCache.visibility = View.VISIBLE
+                            }
+                            else -> {
+                                mainBinding.state = ProgressState.ERROR
+                            }
+                        }
                     }
                 }
-
-            }
-        }
-
-        lifecycleScope.launchWhenStarted {
-            viewModel.getHourlyWeatherData().collect {
-                hourlyWeatherAdapter.submitList(it)
+                launch {
+                    viewModel.getHourlyWeatherData().collect {
+                        hourlyWeatherAdapter.submitList(it)
+                    }
+                }
             }
         }
     }

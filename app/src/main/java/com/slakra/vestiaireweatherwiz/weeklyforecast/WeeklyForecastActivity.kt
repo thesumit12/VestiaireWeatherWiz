@@ -2,6 +2,9 @@ package com.slakra.vestiaireweatherwiz.weeklyforecast
 
 import android.os.Bundle
 import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.repeatOnLifecycle
+import kotlinx.coroutines.launch
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.slakra.common.BaseActivity
 import com.slakra.vestiaireweatherwiz.R
@@ -33,9 +36,11 @@ class WeeklyForecastActivity : BaseActivity<ActivityWeeklyForecastBinding>(R.lay
     }
 
     private fun observeLiveEvents() {
-        lifecycleScope.launchWhenStarted {
-            viewModel.getDailyWeatherData().collect {
-                weeklyForecastAdapter.submitList(it)
+        lifecycleScope.launch {
+            repeatOnLifecycle(Lifecycle.State.STARTED) {
+                viewModel.getDailyWeatherData().collect {
+                    weeklyForecastAdapter.submitList(it)
+                }
             }
         }
     }

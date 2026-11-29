@@ -10,9 +10,7 @@ android {
 dependencies {
 
     // Android support libraries
-    sharedSupportLibraries dependencies
-
-    implementation "androidx.lifecycle:lifecycle-extensions:$rootProject.lifecycleExtensionVersion"
+    rootProject.sharedSupportLibraries(dependencies)
     implementation "androidx.lifecycle:lifecycle-viewmodel-ktx:$rootProject.lifecycleExtensionVersion"
 
 

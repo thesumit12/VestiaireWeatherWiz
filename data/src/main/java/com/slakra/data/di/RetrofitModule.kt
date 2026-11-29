@@ -1,10 +1,10 @@
 package com.slakra.data.di
 
 import android.content.Context
-import androidx.databinding.library.BuildConfig
+import com.slakra.data.BuildConfig
 import com.google.gson.Gson
+import com.google.gson.Strictness
 import com.google.gson.GsonBuilder
-import com.jakewharton.retrofit2.adapter.kotlin.coroutines.CoroutineCallAdapterFactory
 import com.slakra.common.utils.AppConstants
 import com.slakra.data.remote.WeatherService
 import okhttp3.Cache
@@ -43,12 +43,11 @@ fun createOkHttpClient(context: Context): OkHttpClient {
     return clientBuilder.build()
 }
 
-fun createGsonConverter(): Gson = GsonBuilder().setLenient().create()
+fun createGsonConverter(): Gson = GsonBuilder().setStrictness(Strictness.LENIENT).create()
 
 fun createRetrofitBuilder(okHttpClient: OkHttpClient, gson: Gson): Retrofit.Builder =
     Retrofit.Builder().client(okHttpClient)
         .addConverterFactory(GsonConverterFactory.create(gson))
-        .addCallAdapterFactory(CoroutineCallAdapterFactory())
 
 fun createApiService(builder: Retrofit.Builder, baseUrl: String): WeatherService =
     builder.baseUrl(baseUrl).build().create(WeatherService::class.java)

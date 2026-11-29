@@ -7,12 +7,12 @@ appProperties.load(new FileInputStream(appConfigPropertiesFile))
 android {
     buildTypes {
         debug {
-            testCoverageEnabled true
+            enableUnitTestCoverage = true
             buildConfigField("String", "BASE_URL", appProperties['urlUat'])
             buildConfigField("String", "API_KEY", appProperties['apiKeyUat'])
         }
         release {
-            testCoverageEnabled false
+            enableUnitTestCoverage = false
             minifyEnabled false
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
             buildConfigField("String", "BASE_URL", appProperties['urlUat'])

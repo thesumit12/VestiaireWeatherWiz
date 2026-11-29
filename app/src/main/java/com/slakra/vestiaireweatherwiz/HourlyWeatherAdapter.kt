@@ -33,7 +33,7 @@ class HourlyWeatherAdapter(private val context: Context) :
     }
 
     override fun onBindViewHolder(holder: HourlyWeatherItemViewHolder, position: Int) {
-        holder.bind(getItem(position), holder.adapterPosition)
+        holder.bind(getItem(position), position)
     }
 
     class HourlyWeatherItemViewHolder(

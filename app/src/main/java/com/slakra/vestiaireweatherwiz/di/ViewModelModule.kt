@@ -2,7 +2,7 @@ package com.slakra.vestiaireweatherwiz.di
 
 import com.slakra.vestiaireweatherwiz.MainViewModel
 import com.slakra.vestiaireweatherwiz.weeklyforecast.WeeklyForecastViewModel
-import org.koin.androidx.viewmodel.dsl.viewModel
+import org.koin.core.module.dsl.viewModel
 import org.koin.dsl.module
 
 /**
