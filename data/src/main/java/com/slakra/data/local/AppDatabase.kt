@@ -12,7 +12,7 @@ private const val DB_NAME = "vestiaireWeather.db"
 
 @Database(
     entities = [CurrentWeatherModel::class, DailyWeatherModel::class, HourlyWeatherModel::class],
-    exportSchema = false,
+    exportSchema = true,
     version = 1
 )
 abstract class AppDatabase: RoomDatabase() {
