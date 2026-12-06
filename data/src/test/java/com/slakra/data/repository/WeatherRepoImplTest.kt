@@ -39,35 +39,20 @@ class WeatherRepoImplTest {
             val contextProvider: CoroutineContextProvider = TestContextProvider()
 
             val request = GetWeatherRequest("lat", "lon", "abc", "units")
-            val weatherModel = WeatherModel(100, "main", "description")
-            val temperatureRemoteModel = TemperatureRemoteModel("20", "30")
-            val currentWeatherModel = CurrentWeatherRemoteModel(
-                1L, 1L, 1L,
-                30.32, 25.15, "pressure", "humidity", "uvIndex",
-                15.25, listOf(weatherModel), "visibility", 10.32
+            val measurements = WeatherMeasurements(20.0, 19.0, "1012", "65")
+            val wind = WeatherWind(3.0)
+            val weather = listOf(WeatherModel(800, "Clear", "clear sky"))
+            val current = CurrentWeatherResponse(
+                1L, measurements, WeatherSun(1L, 2L), wind, weather, "10000"
             )
-            val hourlyWeatherRemoteModel = HourlyWeatherRemoteModel(2L, 20.15, listOf(weatherModel))
-            val dailyWeatherRemoteModel = DailyWeatherRemoteModel(
-                3L, listOf(weatherModel),
-                temperatureRemoteModel, "pressure", "humidity", "uvIndex", "15.25"
-            )
+            val forecast = WeatherResponse(ForecastCity(3600), listOf(
+                ForecastEntry(79_200L, measurements, wind, weather),
+                ForecastEntry(82_800L, measurements.copy(temp = 10.0), wind, weather),
+                ForecastEntry(93_600L, measurements.copy(temp = 25.0), wind, weather)
+            ))
 
-            val weatherResponse = WeatherResponse(
-                currentWeatherModel,
-                listOf(hourlyWeatherRemoteModel),
-                listOf(dailyWeatherRemoteModel)
-            )
-
-            var mockResponse = Response.success(weatherResponse)
-            coEvery {
-                remote.getCurrentAndForecastWeather(
-                    any(),
-                    any(),
-                    any(),
-                    any(),
-                    any()
-                )
-            } returns mockResponse
+            coEvery { remote.getCurrentWeather(any(), any(), any(), any()) } returns Response.success(current)
+            coEvery { remote.getForecast(any(), any(), any(), any()) } returns Response.success(forecast)
 
             every { currentWeatherDao.insertEntityWithReplaceStrategy(any()) } returns 1L
             every { dailyWeatherDao.clearTable() } just runs
@@ -89,16 +74,15 @@ class WeatherRepoImplTest {
             var res = repo.getWeatherDetails(request)
             assert(res is ResultState.Success)
 
-            mockResponse = Response.success(null)
-            coEvery {
-                remote.getCurrentAndForecastWeather(
-                    any(),
-                    any(),
-                    any(),
-                    any(),
-                    any()
-                )
-            } returns mockResponse
+            verify(exactly = 1) { hourlyWeatherDao.insertAll(match { it.size == 3 }) }
+
+            verify(exactly = 1) {
+                dailyWeatherDao.insertAll(match {
+                    it.size == 2 && it[1].temperature_model == TemperatureRemoteModel("10", "25")
+                })
+            }
+            coEvery { remote.getForecast(any(), any(), any(), any()) } returns
+                Response.success(WeatherResponse(ForecastCity(3600), emptyList()))
 
             res = repo.getWeatherDetails(request)
             assert(res is ResultState.InvalidData)
@@ -119,19 +103,11 @@ class WeatherRepoImplTest {
 
             val request = GetWeatherRequest("lat", "lon", "abc", "units")
 
-            val mockResponse: Response<WeatherResponse> = mockk()
+            val mockResponse: Response<CurrentWeatherResponse> = mockk()
             every { mockResponse.isSuccessful } returns false
             every { mockResponse.code() } returns 403
             every { mockResponse.message() } returns "forbidden"
-            coEvery {
-                remote.getCurrentAndForecastWeather(
-                    any(),
-                    any(),
-                    any(),
-                    any(),
-                    any()
-                )
-            } returns mockResponse
+            coEvery { remote.getCurrentWeather(any(), any(), any(), any()) } returns mockResponse
 
             val repo = WeatherRepoImpl(
                 remote,

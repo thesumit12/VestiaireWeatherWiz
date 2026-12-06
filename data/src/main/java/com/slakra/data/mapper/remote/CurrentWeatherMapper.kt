@@ -24,7 +24,7 @@ class CurrentWeatherMapper: RemoteToModelMapper<CurrentWeatherRemoteModel, Curre
             wind_speed = remote.wind_speed.roundToInt().toString(),
             weather = remote.weatherModelList[0],
             visibility = remote.visibility,
-            dew_point = remote.dew_point.roundToInt().toString()
+            dew_point = remote.dew_point?.roundToInt()?.toString() ?: "—"
         )
     }
 }

@@ -119,7 +119,7 @@
 
         <TextView
             style="@style/TextStyleBody"
-            android:text="@{String.format(@string/temperature, currentWeather.dewPoint)}"
+            android:text="@{currentWeather.dewPoint.equals(@string/weather_unavailable) ? @string/weather_unavailable : String.format(@string/temperature, currentWeather.dewPoint)}"
             app:layout_constraintStart_toStartOf="@id/tvHumidity"
             app:layout_constraintTop_toBottomOf="@id/tvDewPoint" />
 

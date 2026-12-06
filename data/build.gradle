@@ -2,21 +2,30 @@ apply from: "../gradle/submodule.gradle"
 
 def appConfigPropertiesFile = rootProject.file("app.properties")
 def appProperties = new Properties()
-appProperties.load(new FileInputStream(appConfigPropertiesFile))
+appConfigPropertiesFile.withInputStream { appProperties.load(it) }
+
+def localPropertiesFile = rootProject.file("local.properties")
+def localProperties = new Properties()
+if (localPropertiesFile.exists()) {
+    localPropertiesFile.withInputStream { localProperties.load(it) }
+}
+def weatherApiKey = providers.environmentVariable("OPENWEATHER_API_KEY")
+        .orElse(localProperties.getProperty("OPENWEATHER_API_KEY", ""))
+        .get()
 
 android {
     buildTypes {
         debug {
             enableUnitTestCoverage = true
             buildConfigField("String", "BASE_URL", appProperties['urlUat'])
-            buildConfigField("String", "API_KEY", appProperties['apiKeyUat'])
+            buildConfigField("String", "API_KEY", groovy.json.JsonOutput.toJson(weatherApiKey))
         }
         release {
             enableUnitTestCoverage = false
             minifyEnabled false
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
-            buildConfigField("String", "BASE_URL", appProperties['urlUat'])
-            buildConfigField("String", "API_KEY", appProperties['apiKeyUat'])
+            buildConfigField("String", "BASE_URL", appProperties['urlRelease'])
+            buildConfigField("String", "API_KEY", groovy.json.JsonOutput.toJson(weatherApiKey))
         }
     }
 }

@@ -28,7 +28,7 @@
             android:id="@+id/tvDays"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="@string/next_7_days"
+            android:text="@string/five_day_forecast"
             android:layout_marginTop="@dimen/margin_24"
             android:layout_marginStart="@dimen/margin_16"
             android:textSize="@dimen/text_size_20"

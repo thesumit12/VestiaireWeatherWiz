@@ -37,7 +37,8 @@ fun createOkHttpClient(context: Context): OkHttpClient {
     val cache = Cache(context.cacheDir, CACHE_SIZE.toLong())
     clientBuilder.cache(cache)
     if (BuildConfig.DEBUG) {
-        httpLoggingInterceptor.level = HttpLoggingInterceptor.Level.BODY
+        httpLoggingInterceptor.redactQueryParams("appid")
+        httpLoggingInterceptor.level = HttpLoggingInterceptor.Level.BASIC
         clientBuilder.addInterceptor(httpLoggingInterceptor)
     }
     return clientBuilder.build()

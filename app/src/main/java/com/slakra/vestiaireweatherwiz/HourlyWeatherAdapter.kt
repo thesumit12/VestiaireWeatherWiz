@@ -33,7 +33,7 @@ class HourlyWeatherAdapter(private val context: Context) :
     }
 
     override fun onBindViewHolder(holder: HourlyWeatherItemViewHolder, position: Int) {
-        holder.bind(getItem(position), position)
+        holder.bind(getItem(position))
     }
 
     class HourlyWeatherItemViewHolder(
@@ -42,21 +42,11 @@ class HourlyWeatherAdapter(private val context: Context) :
     ) :
         RecyclerView.ViewHolder(binding.root) {
 
-        fun bind(entity: HourlyWeatherEntity, position: Int) {
+        fun bind(entity: HourlyWeatherEntity) {
             binding.hourlyWeatherEntity = entity
-            if (position != 0) {
-                binding.fillColor = if (DateTimeUtil.isDay()) {
-                    R.color.day_fill_color
-                }else {
-                    R.color.night_fill_color
-                }
-                binding.tvTime.text = DateTimeUtil.formatTime(entity.timestamp, DateTimeUtil.H_FORMAT)
-                binding.tvTemperature.setTextColor(ContextCompat.getColor(context, R.color.text_white))
-            }else {
-                binding.tvTime.text = context.getString(R.string.now)
-                binding.fillColor = R.color.white
-                binding.tvTemperature.setTextColor(ContextCompat.getColor(context, R.color.black))
-            }
+            binding.fillColor = if (DateTimeUtil.isDay()) R.color.day_fill_color else R.color.night_fill_color
+            binding.tvTime.text = DateTimeUtil.formatTime(entity.timestamp, "EEE h a")
+            binding.tvTemperature.setTextColor(ContextCompat.getColor(context, R.color.text_white))
         }
     }
 

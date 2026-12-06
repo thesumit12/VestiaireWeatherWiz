@@ -32,5 +32,5 @@ data class CurrentWeatherRemoteModel(
     @SerializedName("visibility")
     val visibility: String,
     @SerializedName("dew_point")
-    val dew_point: Double
+    val dew_point: Double?
 )
