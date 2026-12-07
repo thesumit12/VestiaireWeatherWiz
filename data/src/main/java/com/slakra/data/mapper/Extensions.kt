@@ -5,8 +5,6 @@ import com.slakra.domain.entity.WeatherEntity
 
 /**
  * Extension function to convert [WeatherModel] to [WeatherEntity]
- * @author sumitlakra
- * @date 06/04/2021
  */
 fun WeatherModel.toEntity(): WeatherEntity {
     return WeatherEntity(

@@ -5,8 +5,6 @@ import com.slakra.data.remote.model.DailyWeatherRemoteModel
 
 /**
  * Mapper class to map [DailyWeatherRemoteModel] to [DailyWeatherModel]
- * @author sumitlakra
- * @date 06/04/2021
  */
 class DailyWeatherMapper: RemoteToModelMapper<DailyWeatherRemoteModel, DailyWeatherModel> {
 

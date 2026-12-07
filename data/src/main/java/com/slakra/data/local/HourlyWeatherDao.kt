@@ -7,8 +7,6 @@ import kotlinx.coroutines.flow.Flow
 
 /**
  * Dao class for Hourly weather functionality
- * @author sumitlakra
- * @date 06/04/2021
  */
 @Dao
 interface HourlyWeatherDao: RoomBaseDao<HourlyWeatherModel> {

@@ -2,8 +2,6 @@ package com.slakra.common.utils
 
 /**
  * Class to hold App constants
- * @author sumitlakra
- * @date 06/05/2021
  */
 object AppConstants {
 

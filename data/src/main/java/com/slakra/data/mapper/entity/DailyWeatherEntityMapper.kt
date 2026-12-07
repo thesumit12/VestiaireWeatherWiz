@@ -6,8 +6,6 @@ import kotlin.math.roundToInt
 
 /**
  * Mapper class to map [DailyWeatherModel] to [DailyWeatherEntity]
- * @author sumitlakra
- * @date 06/04/2021
  */
 class DailyWeatherEntityMapper: ModelToEntityMapper<DailyWeatherModel, DailyWeatherEntity> {
 

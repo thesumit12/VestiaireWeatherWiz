@@ -7,8 +7,6 @@ import com.slakra.data.remote.model.WeatherModel
 
 /**
  * Current weather Room Entity
- * @author sumitlakra
- * @date 06/04/2021
  */
 @Entity(tableName = "current_weather")
 data class CurrentWeatherModel(

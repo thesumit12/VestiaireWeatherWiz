@@ -2,8 +2,6 @@ package com.slakra.domain.entity
 
 /**
  * Data class to hold current weather data
- * @author sumitlakra
- * @date 06/04/2021
  */
 data class CurrentWeatherEntity(
     val timeStamp: Long, val sunrise: Long, val sunset: Long,

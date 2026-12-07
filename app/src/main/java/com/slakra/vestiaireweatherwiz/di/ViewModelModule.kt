@@ -7,8 +7,6 @@ import org.koin.dsl.module
 
 /**
  * Koin module to provide ViewModel dependencies
- * @author sumitlakra
- * @date 06/05/2021
  */
 internal val viewModelModule = module {
 

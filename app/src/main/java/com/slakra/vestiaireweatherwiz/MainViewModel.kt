@@ -17,8 +17,6 @@ import kotlinx.coroutines.launch
 
 /**
  * ViewModel to handle home screen data
- * @author sumitlakra
- * @date 06/05/2021
  */
 class MainViewModel(
     private val getWeatherDetailsFromServerUseCase: GetWeatherDetailsFromServerUseCase,
@@ -32,8 +30,6 @@ class MainViewModel(
 
     /**
      * Function to get weather data from server
-     * @author sumitlakra
-     * @date 06/06/2021
      */
     fun refreshWeatherData() {
         _state.value = ProgressState.LOADING
@@ -57,8 +53,6 @@ class MainViewModel(
     /**
      * Function to get hourly weather data from db
      * @return [Flow<List<HourlyWeatherEntity>>]
-     * @author sumitlakra
-     * @date 06/05/2021
      */
     fun getHourlyWeatherData(): Flow<List<HourlyWeatherEntity>> {
         return hourlyWeatherUseCase.execute((System.currentTimeMillis() - AppConstants.ONE_HOUR)/1000)

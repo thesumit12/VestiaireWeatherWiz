@@ -7,8 +7,6 @@ import kotlinx.coroutines.flow.Flow
 
 /**
  * UseCase to get current weather details
- * @author sumitlakra
- * @date 06/04/2021
  */
 class GetCurrentWeatherUseCase(
     private val currentWeatherRepo: CurrentWeatherRepo

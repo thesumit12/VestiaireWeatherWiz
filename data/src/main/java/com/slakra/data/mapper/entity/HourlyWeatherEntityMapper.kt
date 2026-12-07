@@ -6,8 +6,6 @@ import com.slakra.domain.entity.HourlyWeatherEntity
 
 /**
  * Mapper class to map [HourlyWeatherModel] to [HourlyWeatherEntity]
- * @author sumitlakra
- * @date 06/04/2021
  */
 class HourlyWeatherEntityMapper: ModelToEntityMapper<HourlyWeatherModel, HourlyWeatherEntity> {
 

@@ -4,8 +4,6 @@ import org.koin.core.context.loadKoinModules
 
 /**
  * Function to load data layer dependencies
- * @author sumitlakra
- * @date 06/04/2021
  */
 fun loadDataModules() {
     loadKoinModules(

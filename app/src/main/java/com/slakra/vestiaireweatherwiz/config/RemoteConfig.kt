@@ -3,8 +3,6 @@ package com.slakra.vestiaireweatherwiz.config
 /**
  * This class can be used for remote configuration values
  * Like we can update temp -- variance value either by config api or by Firebase Remote configs etc
- * @author sumitlakra
- * @date 06/06/2021
  */
 object RemoteConfig {
 

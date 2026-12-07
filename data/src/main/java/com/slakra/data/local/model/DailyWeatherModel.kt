@@ -8,8 +8,6 @@ import com.slakra.data.remote.model.WeatherModel
 
 /**
  * Daily Weather Room Entity
- * @author sumitlakra
- * @date 06/04/2021
  */
 @Entity(tableName = "daily_weather")
 data class DailyWeatherModel(

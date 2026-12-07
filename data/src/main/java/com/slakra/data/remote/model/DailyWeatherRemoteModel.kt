@@ -5,8 +5,6 @@ import com.google.gson.annotations.SerializedName
 
 /**
  * Data class to map Server Daily Weather data
- * @author sumitlakra
- * @date 06/04/2021
  */
 
 data class DailyWeatherRemoteModel(

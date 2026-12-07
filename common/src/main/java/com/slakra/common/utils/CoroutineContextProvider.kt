@@ -5,8 +5,6 @@ import kotlin.coroutines.CoroutineContext
 
 /**
  * Class to provide Coroutine Context
- * @author sumitlakra
- * @date 06/04/2021
  */
 open class CoroutineContextProvider {
     open val Main: CoroutineContext by lazy { Dispatchers.Main }

@@ -4,8 +4,6 @@ import com.slakra.common.ResultState
 
 /**
  * Interface to provide server weather data business logic
- * @author sumitlakra
- * @date 06/05/2021
  */
 interface WeatherRepo {
 

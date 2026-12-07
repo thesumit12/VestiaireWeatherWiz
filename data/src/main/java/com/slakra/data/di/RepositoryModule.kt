@@ -12,8 +12,6 @@ import org.koin.dsl.module
 
 /**
  * Koin module to provide repository dependencies
- * @author sumitlakra
- * @date 06/04/2021
  */
 internal val repositoryModule = module {
 

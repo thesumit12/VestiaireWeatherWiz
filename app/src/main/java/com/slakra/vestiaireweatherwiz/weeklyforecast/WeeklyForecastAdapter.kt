@@ -16,8 +16,6 @@ import com.slakra.vestiaireweatherwiz.databinding.DailyWeatherItemBinding
 
 /**
  * Recyclerview adapter to show Weekly forecast data
- * @author sumitlakra
- * @date 06/05/2021
  */
 class WeeklyForecastAdapter(private val context: Context) :
     ListAdapter<DailyWeatherEntity, WeeklyForecastAdapter.DailyForecastItemViewHolder>(

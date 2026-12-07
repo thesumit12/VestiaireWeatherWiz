@@ -5,8 +5,6 @@ import java.util.*
 
 /**
  * Util class for formatting date time
- * @author sumitlakra
- * @date 06/05/2021
  */
 object DateTimeUtil {
 
@@ -20,8 +18,6 @@ object DateTimeUtil {
      * @param milliSeconds [Long]
      * @param format [String]
      * @return [String]
-     * @author sumitlakra
-     * @date 06/05/2021
      */
     @JvmStatic
     fun formatTime(milliSeconds: Long, format: String): String {
@@ -34,8 +30,6 @@ object DateTimeUtil {
      * Utility function to determine day/night
      * @param milliSeconds [Long]
      * @return [Boolean]
-     * @author sumitlakra
-     * @date 06/05/2021
      */
     fun isDay(milliSeconds: Long?= null): Boolean {
         val calendar = Calendar.getInstance()

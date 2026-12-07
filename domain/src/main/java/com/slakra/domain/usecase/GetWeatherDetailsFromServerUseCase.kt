@@ -7,8 +7,6 @@ import com.slakra.domain.repository.WeatherRepo
 
 /**
  * UseCase to get weather details from server
- * @author sumitlakra
- * @date 06/04/2021
  */
 class GetWeatherDetailsFromServerUseCase(private val weatherRepo: WeatherRepo):
     BaseNetworkWithParamUseCase<GetWeatherRequest, Boolean> {

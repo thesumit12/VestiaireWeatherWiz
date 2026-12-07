@@ -6,8 +6,6 @@ import kotlin.math.roundToInt
 
 /**
  * Mapper class to map [CurrentWeatherRemoteModel] to [CurrentWeatherModel]
- * @author sumitlakra
- * @date 06/04/2021
  */
 class CurrentWeatherMapper: RemoteToModelMapper<CurrentWeatherRemoteModel, CurrentWeatherModel> {
 

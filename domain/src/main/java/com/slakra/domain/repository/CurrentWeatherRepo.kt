@@ -6,8 +6,6 @@ import kotlinx.coroutines.flow.Flow
 
 /**
  * Interface to provide current weather business logic
- * @author sumitlakra
- * @date 06/04/2021
  */
 interface CurrentWeatherRepo {
 

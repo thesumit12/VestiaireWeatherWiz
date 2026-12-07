@@ -9,8 +9,6 @@ import kotlinx.coroutines.flow.map
 
 /**
  * Implementation of [DailyWeatherRepo] interface methods
- * @author sumitlakra
- * @date 06/05/2021
  */
 class DailyWeatherRepoImpl(
     private val dailyWeatherDao: DailyWeatherDao,

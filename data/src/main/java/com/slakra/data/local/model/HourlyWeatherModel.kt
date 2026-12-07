@@ -7,8 +7,6 @@ import com.slakra.data.remote.model.WeatherModel
 
 /**
  * Hourly weather Room Entity
- * @author sumitlakra
- * @date 06/04/2021
  */
 @Entity(tableName = "hourly_weather")
 data class HourlyWeatherModel(

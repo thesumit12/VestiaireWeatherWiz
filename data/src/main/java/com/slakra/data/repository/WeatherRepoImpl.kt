@@ -25,8 +25,6 @@ import retrofit2.Response
 /**
  * Implementation of [WeatherRepo] to get weather details from server
  * and process weather data
- * @author sumitlakra
- * @date 06/04/2021
  */
 class WeatherRepoImpl(
     private val remote: WeatherService,

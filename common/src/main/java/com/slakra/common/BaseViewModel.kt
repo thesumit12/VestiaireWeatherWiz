@@ -16,8 +16,6 @@ abstract class BaseViewModel: ViewModel() {
     /**
      * Function to parse error
      * @param result [ResultState]
-     * @author sumitlakra
-     * @date 06/06/2021
      */
     fun <T>parseError(result: ResultState<T>) {
         when(result) {

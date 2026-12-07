@@ -2,8 +2,6 @@ package com.slakra.common
 
 /**
  * Generic wrapper class to handle server/local data
- * @author sumitlakra
- * @date 06/04/2021
  */
 sealed class ResultState<out T> {
     data class Success<T>(val data: T): ResultState<T>()

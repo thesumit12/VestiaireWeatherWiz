@@ -10,8 +10,6 @@ import kotlinx.coroutines.flow.map
 
 /**
  * Implementation of [HourlyWeatherRepo] interface methods
- * @author sumitlakra
- * @date 06/05/2021
  */
 class HourlyWeatherRepoImpl(
     private val hourlyWeatherDao: HourlyWeatherDao,

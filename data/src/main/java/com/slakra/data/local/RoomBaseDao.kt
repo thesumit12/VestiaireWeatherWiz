@@ -4,8 +4,6 @@ import androidx.room.*
 
 /**
  * Base Room dao with common CRUD operations
- * @author sumitlakra
- * @date 06/04/2021
  */
 interface RoomBaseDao<T> {
 

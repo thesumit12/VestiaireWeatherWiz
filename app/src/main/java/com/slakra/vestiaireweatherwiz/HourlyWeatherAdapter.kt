@@ -14,8 +14,6 @@ import com.slakra.vestiaireweatherwiz.databinding.HourlyWeatherItemBinding
 
 /**
  * Recyclerview Adapter to show Hourly weather data
- * @author sumitlakra
- * @date 06/05/2021
  */
 class HourlyWeatherAdapter(private val context: Context) :
     ListAdapter<HourlyWeatherEntity, HourlyWeatherAdapter.HourlyWeatherItemViewHolder>(

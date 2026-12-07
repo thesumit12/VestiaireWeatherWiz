@@ -5,8 +5,6 @@ import kotlinx.coroutines.flow.Flow
 
 /**
  * Interface to provide hourly weather business logic
- * @author sumitlakra
- * @date 06/04/2021
  */
 interface HourlyWeatherRepo {
 
