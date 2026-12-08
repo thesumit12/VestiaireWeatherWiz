@@ -1,15 +1,70 @@
-*.iml
-.gradle
-/local.properties
-/.idea/caches
-/.idea/libraries
-/.idea/modules.xml
-/.idea/workspace.xml
-/.idea/navEditor.xml
-/.idea/assetWizardSettings.xml
-.DS_Store
-/build
-/captures
-.externalNativeBuild
-.cxx
+# ---------------------------------------------------------------
+# Gradle / Kotlin
+# ---------------------------------------------------------------
+.gradle/
+**/build/
+.kotlin/
+!gradle/wrapper/gradle-wrapper.jar
+
+# Local configuration (SDK path, secrets)
 local.properties
+
+# ---------------------------------------------------------------
+# Android Studio / IntelliJ
+# Ignore all IDE state except settings meant to be shared.
+# ---------------------------------------------------------------
+*.iml
+*.ipr
+*.iws
+.idea/*
+!.idea/codeStyles/
+!.idea/inspectionProfiles/
+!.idea/runConfigurations/
+.navigation/
+captures/
+out/
+
+# ---------------------------------------------------------------
+# Native builds
+# ---------------------------------------------------------------
+.externalNativeBuild/
+.cxx/
+
+# ---------------------------------------------------------------
+# Coverage / test output
+# ---------------------------------------------------------------
+*.exec
+*.ec
+jacoco.exec
+
+# ---------------------------------------------------------------
+# Build artifacts
+# ---------------------------------------------------------------
+*.apk
+*.aab
+*.ap_
+*.dex
+*.class
+output-metadata.json
+/release/
+/debug/
+
+# ---------------------------------------------------------------
+# Signing / secrets
+# ---------------------------------------------------------------
+*.jks
+*.keystore
+google-services.json
+
+# ---------------------------------------------------------------
+# Logs / OS / misc
+# ---------------------------------------------------------------
+*.log
+*.hprof
+.DS_Store
+Thumbs.db
+*.swp
+*~
+
+# NOTE: Room schema exports (data/schemas/**.json) are intentionally tracked —
+# they are required by migration tests.
